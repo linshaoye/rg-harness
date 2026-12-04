@@ -1,0 +1,18 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib/types"
+  },
+  "include": ["src"],
+  "references": [
+    { "path": "../../../vendor/cordis" },
+    { "path": "../../../vendor/schemastery" },
+    { "path": "../../experimental/project-catalog" },
+    { "path": "../../experimental/contract-index" },
+    { "path": "../../experimental/gitlab-client" },
+    { "path": "../../experimental/frontend-verify" },
+    { "path": "../../util/error" }
+  ]
+}
+

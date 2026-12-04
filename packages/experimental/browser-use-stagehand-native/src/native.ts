@@ -1,6 +1,5 @@
 /** Native Stagehand operations run inside one isolated browser Worker. */
 
-import { StagehandClientCreateConfigSchema } from '@browserbasehq/stagehand'
 import type { ModelConfig, Page, StagehandBrowser } from '@browserbasehq/stagehand'
 import { assertNever } from '@deepseek-ai/dsh-util-values'
 import { z } from 'zod'
@@ -10,25 +9,27 @@ export { StagehandDrainError } from './error.ts'
 
 /** Profile-owned model settings accepted by the pinned Stagehand SDK. */
 export interface StagehandModelConfig {
-  /** Provider-prefixed model name from Stagehand's supported model catalog. */
-  modelName: ModelConfig['modelName']
+  /** Model name passed to Stagehand's model adapter. */
+  modelName: string
   /** Explicit API key sent to Stagehand's browser extension. */
   apiKey: string
+  /** Optional custom inference endpoint base URL forwarded to Stagehand. */
+  baseURL?: string
   /** Additional headers sent with the extension's model requests. */
   headers?: Record<string, string>
 }
 
-/** Explicit credentials for one model supported by the pinned Stagehand SDK. */
+/** Explicit native model credentials forwarded to Stagehand's browser extension. */
 export const stagehandModelSchema = z.object({
   modelName: z.string(),
   apiKey: z.string().refine(value => value.trim().length > 0, 'Stagehand requires a nonblank model API key'),
+  baseURL: z.url().optional(),
   headers: z.record(z.string(), z.string()).optional(),
 }).strict().transform((model): StagehandModelConfig => {
-  StagehandClientCreateConfigSchema.parse({ model })
-  // The native-only fields above exclude the SDK's callback-model alternative.
   return {
-    modelName: model.modelName as ModelConfig['modelName'],
+    modelName: model.modelName,
     apiKey: model.apiKey,
+    ...model.baseURL === undefined ? {} : { baseURL: model.baseURL },
     ...model.headers === undefined ? {} : { headers: model.headers },
   }
 })
@@ -95,7 +96,7 @@ export async function openNativeBrowser(config: NativeBrowserConfig): Promise<Na
   const browser = await localBrowser.connect({
     cdpUrl: z.string().parse(config.cdpEndpoint),
   })
-  const stagehand = await Stagehand.create({ browser, model: config.model, logging: { level: 'off' } })
+  const stagehand = await Stagehand.create({ browser, model: config.model as ModelConfig, logging: { level: 'off' } })
   return {
     close: () => stagehand.close(),
     async execute(method, rawArgs) {

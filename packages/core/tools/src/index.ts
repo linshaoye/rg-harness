@@ -304,18 +304,32 @@ export class ToolsService extends Service implements ToolRegistry {
     return this.read(() => {
       const layers = this.layers.chainLayers(scope)
       const own = this.layers.peek(scope)
-      const inherited = this.layers.global.candidates(scope)
-      for (const layer of layers) {
-        if (layer === own) continue
-        for (const [name, candidate] of layer.candidates(scope)) inherited.set(name, candidate)
-      }
+      const ownCandidates = own?.candidates(scope) ?? new Map<string, ToolCandidate>()
       const visible = new Map<string, ToolCandidate>()
-      for (const [name, candidate] of inherited) {
-        if (layers.every(layer => layer.admits(name))) visible.set(name, candidate)
+      for (const [name, candidate] of this.everyCandidate(scope)) {
+        // The viewing scope's own contributions stay outside its restrictions.
+        if (ownCandidates.has(name) || layers.every(layer => layer.admits(name))) visible.set(name, candidate)
       }
-      for (const [name, candidate] of own?.candidates(scope) ?? []) visible.set(name, candidate)
       return visible
     })
+  }
+
+  /**
+   * Resolve the deciding candidates a scope sees without applying restrictions:
+   * the same shadowing as {@link visible}, with every inherited name kept.
+   * @param scope - the viewing scope, or undefined for the unscoped view.
+   * @returns candidates by name, before any restriction hides them.
+   */
+  private everyCandidate(scope: ScopeKey | undefined): Map<string, ToolCandidate> {
+    const layers = this.layers.chainLayers(scope)
+    const own = this.layers.peek(scope)
+    const inherited = this.layers.global.candidates(scope)
+    for (const layer of layers) {
+      if (layer === own) continue
+      for (const [name, candidate] of layer.candidates(scope)) inherited.set(name, candidate)
+    }
+    for (const [name, candidate] of own?.candidates(scope) ?? []) inherited.set(name, candidate)
+    return inherited
   }
 
   /**
@@ -384,6 +398,20 @@ export class ToolsService extends Service implements ToolRegistry {
    */
   getAll(scope?: ScopeKey): readonly ToolDefinition[] {
     return this.callRoot(() => resolveToolList(this.selectRoot(scope).getAll(scope)))
+  }
+
+  /**
+   * List every registration a scope resolves, ignoring the restrictions that
+   * {@link getAll} applies. Shadowing is unchanged, so a nearer scope still
+   * decides a shared name, but a tool hidden by a restriction remains listed.
+   * A management surface that must show a switched-off tool reads this; model
+   * requests keep reading {@link getAll}.
+   * @param scope - the viewing scope, or undefined for the unscoped view.
+   * @returns every resolved registration, in registration order.
+   * @throws ToolCompositionError when a visible name has several definitions in its deciding scope.
+   */
+  getAllRegistered(scope?: ScopeKey): readonly ToolDefinition[] {
+    return this.read(() => listToolCandidates(this.everyCandidate(scope)))
   }
 
   /**

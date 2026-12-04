@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "飞书机器人桥接",
+    "description": "将飞书消息交给 DeepSeek Harness 智能体处理，并把处理过程和结果回传到会话。"
+  }
+}

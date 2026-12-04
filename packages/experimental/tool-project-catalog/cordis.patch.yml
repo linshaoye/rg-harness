@@ -1,0 +1,4 @@
+# Model tools over the project catalog service.
+- insert:
+    - id: tool-project-catalog
+      name: '@deepseek-ai/dsh-tool-project-catalog'

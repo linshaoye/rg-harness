@@ -1,0 +1,4 @@
+# Model-facing task/project model-selection tool for development workflows.
+- insert:
+    - id: tool-dev-set-model
+      name: '@deepseek-ai/dsh-tool-dev-set-model'

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "开发编排器",
+    "description": "基于 project catalog、contract index 与 gitlab client 的多项目依赖编排服务。"
+  }
+}

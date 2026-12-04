@@ -1,0 +1,5 @@
+# Frontend verification service.
+- insert:
+    - id: frontend-verify
+      name: '@deepseek-ai/dsh-frontend-verify'
+

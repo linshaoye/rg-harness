@@ -38,9 +38,11 @@ Mount this provider in a profile that supplies Agents, Sessions, the tool regist
     model:
       modelName: openai/gpt-5.4-mini
       apiKey: !!js process.env.OPENAI_API_KEY
+      # Optional: custom gateway endpoint
+      # baseURL: !!js process.env.STAGEHAND_MODEL_BASE_URL
 ```
 
-Set `OPENAI_API_KEY` before using this example. `model` is required even for navigation-only use. The pinned SDK accepts its cataloged OpenAI, Anthropic, Google, Groq, and Cerebras models; DeepSeek endpoints and `baseURL` overrides are unsupported.
+Set `OPENAI_API_KEY` before using this example. `model` is required even for navigation-only use. You can set `model.baseURL` to route requests through a custom OpenAI-compatible gateway and set `model.modelName` to the upstream model id expected by that gateway.
 
 The provider forwards `model.apiKey` and optional `model.headers` through the Worker to the Stagehand browser extension, which sends the native model requests.
 
@@ -53,8 +55,9 @@ Install a Chrome or Chromium executable that supports the pinned Stagehand SDK. 
 | `executablePath` | Installed stable Chrome | Chrome or Chromium executable, for `launch` only. |
 | `headless` | `true` | Hide a launched browser's window. |
 | `operationTimeoutMs` | `30000` | Deadline for Chromium startup, navigation, and natural-language actions. |
-| `model.modelName` | Required | Model from the pinned Stagehand SDK catalog. |
+| `model.modelName` | Required | Model id forwarded to Stagehand's model adapter. |
 | `model.apiKey` | Required | Native model provider API key, forwarded to the browser extension. |
+| `model.baseURL` | None | Optional custom model endpoint base URL forwarded to Stagehand. |
 | `model.headers` | None | Additional headers for native model requests. |
 | `shutdownGraceMs` | `5000` | Grace for SDK cleanup before terminating the connection Worker. |
 
@@ -153,7 +156,7 @@ The provider inherits the pinned Stagehand SDK's browser and extension requireme
 
 - **Chromium only** — Firefox and WebKit are outside this provider's scope.
 - **Live browser state** — Session replay restores recorded conversation data, not a browser process, cookies, or tab handles.
-- **Native models** — model names are limited to the pinned SDK catalog for OpenAI, Anthropic, Google, Groq, and Cerebras. DeepSeek endpoints, `baseURL` overrides, autonomous agents, and per-call model selection are unsupported.
+- **Native models** — custom gateways are supported through `model.baseURL`, but compatibility still depends on Stagehand's model adapter and your endpoint's response format. Autonomous agents and per-call model selection are unsupported.
 - **Cancellation** — native inference has no abort signal. SDK close waits for active work; successful cleanup permits reconnection on the next tool call while retaining the browser. Cancellation does not undo browser input or guarantee that a native model request stops.
 - **Existing browser access** — an attached browser can also be changed by its user; the reservation coordinates DSH Sessions only.
 - **Cleanup failure** — failed SDK drain retains an attached-browser reservation because native extension work may continue. Final cleanup of a launched browser can release its reservation after both Chromium and its Worker terminate, even if SDK drain failed. Worker, owned-process, or profile cleanup failure retains the reservation; restart the host before selecting another provider.

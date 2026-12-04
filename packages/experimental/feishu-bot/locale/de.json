@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Feishu-Bot-Brücke",
+    "description": "Leitet Feishu-Chatnachrichten an einen DeepSeek-Harness-Agenten weiter und sendet Fortschritt und Antworten zurück in den Chat."
+  }
+}

@@ -164,6 +164,21 @@ describe('restrict()', () => {
     expect(await run(ctx, 'allowed-local', allowed.key)).toBe('ran:allowed-local')
   })
 
+  it('lists the complete registration directory regardless of restrictions', async () => {
+    const ctx = await mount()
+    const { scope, key } = await mintAgentScope(ctx, 'catalog')
+    ctx.tools.register(tool('read'))
+    ctx.tools.register(tool('web'))
+    scope.ctx.tools.register(tool('local'))
+    scope.ctx.tools.restrict({ deny: ['web'] })
+
+    // The model-facing view drops the denied tool; the management view keeps it.
+    expect(ctx.tools.getAll(key).map(t => t.name).sort()).toEqual(['local', 'read'])
+    expect(ctx.tools.getAllRegistered(key).map(t => t.name).sort()).toEqual(['local', 'read', 'web'])
+    // The unscoped view never carried the scope-local registration.
+    expect(ctx.tools.getAllRegistered().map(t => t.name).sort()).toEqual(['read', 'web'])
+  })
+
   it('composes multiple restrictions by intersection and lifts each independently', async () => {
     const ctx = await mount()
     const { scope, key } = await mintAgentScope(ctx, 'a')

@@ -38,9 +38,11 @@ kind: "package-reference"
     model:
       modelName: openai/gpt-5.4-mini
       apiKey: !!js process.env.OPENAI_API_KEY
+      # 可选：自定义网关地址
+      # baseURL: !!js process.env.STAGEHAND_MODEL_BASE_URL
 ```
 
-使用此示例前设置 `OPENAI_API_KEY`。即使只使用导航，也必须提供 `model`。固定版本 SDK 接受其目录中的 OpenAI、Anthropic、Google、Groq 和 Cerebras 模型；不支持 DeepSeek 端点或 `baseURL` 覆盖。
+使用此示例前设置 `OPENAI_API_KEY`。即使只使用导航，也必须提供 `model`。你可以通过 `model.baseURL` 把请求路由到自定义 OpenAI 兼容网关，并用 `model.modelName` 填写该网关期望的上游模型标识。
 
 提供方通过 Worker 将 `model.apiKey` 和可选的 `model.headers` 转发给 Stagehand 浏览器扩展，由扩展发送原生模型请求。
 
@@ -53,8 +55,9 @@ kind: "package-reference"
 | `executablePath` | 已安装的稳定版 Chrome | Chrome 或 Chromium 可执行程序，仅适用于 `launch`。 |
 | `headless` | `true` | 隐藏启动的浏览器窗口。 |
 | `operationTimeoutMs` | `30000` | Chromium 启动、导航和自然语言操作的超时时间。 |
-| `model.modelName` | 必填 | 固定版本 Stagehand SDK 目录中的模型。 |
+| `model.modelName` | 必填 | 转发给 Stagehand 模型适配器的模型标识。 |
 | `model.apiKey` | 必填 | 原生模型提供方 API 密钥，会转发给浏览器扩展。 |
+| `model.baseURL` | 无 | 可选的自定义模型端点基地址，会转发给 Stagehand。 |
 | `model.headers` | 无 | 原生模型请求的附加请求头。 |
 | `shutdownGraceMs` | `5000` | 终止连接 Worker 前，允许 SDK 完成清理的宽限时间。 |
 
@@ -153,7 +156,7 @@ stagehand_act, stagehand_observe, and stagehand_extract use the separately confi
 
 - **仅 Chromium**——Firefox 和 WebKit 不在此 Provider 的支持范围内。
 - **活动浏览器状态**——Session 回放恢复记录的对话数据，不恢复浏览器进程、Cookie 或标签页句柄。
-- **原生模型**——模型名称仅限固定版本 SDK 目录中的 OpenAI、Anthropic、Google、Groq 和 Cerebras。DeepSeek 端点、`baseURL` 覆盖、自主 agent 和单次调用的模型选择均不受支持。
+- **原生模型**——可通过 `model.baseURL` 使用自定义网关，但兼容性仍取决于 Stagehand 模型适配器与端点响应格式。自主 agent 与单次调用模型切换仍不支持。
 - **取消**——原生推理不接受 abort signal。SDK 关闭会等待活动工作；清理成功后，下次工具调用可重新连接并保留浏览器。取消不撤销浏览器输入，也不保证原生模型请求停止。
 - **现有浏览器访问**——用户也可修改已连接的浏览器；占用机制只协调 DSH Session。
 - **清理失败**——SDK 工作未能结束时，保留附加浏览器的占用，因为原生扩展中的工作可能继续。启动浏览器的最终清理可在 Chromium 和 Worker 都终止后释放占用，即使 SDK 工作未正常结束。Worker、自有进程或配置目录清理失败时保留占用；选择其他 Provider 前应重启宿主。

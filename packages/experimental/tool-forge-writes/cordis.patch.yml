@@ -1,0 +1,4 @@
+# Model-facing draft merge request writes over project-catalog and gitlab-client.
+- insert:
+    - id: tool-forge-writes
+      name: '@deepseek-ai/dsh-tool-forge-writes'

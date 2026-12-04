@@ -1,0 +1,8 @@
+# Catalog of operator-declared GitLab projects. The service refuses to boot
+# while `projects` is empty: patch this row by id (patch semantics replace the
+# whole config block) with your own project declarations.
+- insert:
+    - id: project-catalog
+      name: '@deepseek-ai/dsh-project-catalog'
+      config:
+        projects: []

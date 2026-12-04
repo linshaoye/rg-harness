@@ -1,0 +1,7 @@
+- insert:
+    - id: feishu-bot
+      name: '@deepseek-ai/dsh-feishu-bot'
+      config:
+        appId: !!js process.env.FEISHU_APP_ID
+        appSecretEnv: FEISHU_APP_SECRET
+        workspacePath: !!js process.cwd()

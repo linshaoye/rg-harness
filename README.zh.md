@@ -37,6 +37,7 @@ npx @deepseek-ai/dsh web
 ```sh
 git clone https://github.com/deepseek-ai/deepseek-harness.git
 cd deepseek-harness
+nvm use
 pnpm install
 pnpm run build
 pnpm dsh web

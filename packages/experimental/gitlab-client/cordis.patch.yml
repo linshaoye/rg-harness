@@ -1,0 +1,4 @@
+# GitLab PAT REST and clone/fetch helper service.
+- insert:
+    - id: gitlab-client
+      name: '@deepseek-ai/dsh-gitlab-client'

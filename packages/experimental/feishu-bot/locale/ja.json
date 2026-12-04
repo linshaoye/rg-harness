@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Feishu ボットブリッジ",
+    "description": "Feishu のチャットメッセージを DeepSeek Harness エージェントに転送し、進捗と回答をチャットに返します。"
+  }
+}

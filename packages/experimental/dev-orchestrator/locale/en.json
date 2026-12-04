@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Dev orchestrator",
+    "description": "Dependency-aware multi-project development orchestrator over project catalog, contract index, and gitlab client."
+  }
+}

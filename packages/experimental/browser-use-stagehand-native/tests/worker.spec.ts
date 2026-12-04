@@ -10,9 +10,8 @@ vi.mock('node:worker_threads', async importActual => ({
   get parentPort() { return transport.port },
   get workerData() { return transport.data },
 }))
-vi.mock('@browserbasehq/stagehand', async importActual => ({
+vi.mock('@browserbasehq/stagehand', async () => ({
   ...await import('./fixtures/stagehand.ts'),
-  StagehandClientCreateConfigSchema: (await importActual<typeof import('@browserbasehq/stagehand')>()).StagehandClientCreateConfigSchema,
 }))
 
 let peer: MessagePort | undefined

@@ -53,6 +53,7 @@ export const Config: Schema<Config, ResolvedConfig> = Schema.object({
   model: Schema.transform(Schema.object({
     modelName: Schema.string().required(),
     apiKey: Schema.string().role('secret').required(),
+    baseURL: Schema.string(),
     headers: Schema.dict(Schema.string()),
   }).required(), value => stagehandModelSchema.parse(value)).required(),
   mode: Schema.union(['launch', 'attach']).default('launch'),

@@ -11,6 +11,7 @@ pnpm-debug.log
 .cache/
 examples/*/*.jsonl
 .storages/
+/storages/
 .sessions/
 examples/*/.sessions/
 coverage/

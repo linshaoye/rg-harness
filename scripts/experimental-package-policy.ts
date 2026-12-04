@@ -38,6 +38,7 @@ export const EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS: Readonly<Record<string, strin
   'packages/experimental/speech-to-text-deepseek': '@deepseek-ai/dsh-speech-to-text-deepseek',
   'packages/experimental/sandbox-policy-git': '@deepseek-ai/dsh-sandbox-policy-git',
   'packages/experimental/client-ui-connectors': '@deepseek-ai/dsh-client-ui-connectors',
+  'packages/experimental/client-ui-admin-console': '@deepseek-ai/dsh-client-ui-admin-console',
   'packages/experimental/text-to-speech': '@deepseek-ai/dsh-text-to-speech',
   'packages/experimental/text-to-speech-deepseek': '@deepseek-ai/dsh-text-to-speech-deepseek',
   'packages/experimental/read-aloud': '@deepseek-ai/dsh-read-aloud',
@@ -45,6 +46,15 @@ export const EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS: Readonly<Record<string, strin
   'packages/experimental/read-aloud-bundle': '@deepseek-ai/dsh-read-aloud-bundle',
   'packages/experimental/client-ui-sidechat': '@deepseek-ai/dsh-client-ui-sidechat',
   'packages/experimental/llm-mock': '@deepseek-ai/dsh-llm-mock',
+  'packages/experimental/project-catalog': '@deepseek-ai/dsh-project-catalog',
+  'packages/experimental/tool-project-catalog': '@deepseek-ai/dsh-tool-project-catalog',
+  'packages/experimental/gitlab-client': '@deepseek-ai/dsh-gitlab-client',
+  'packages/experimental/contract-index': '@deepseek-ai/dsh-contract-index',
+  'packages/experimental/dev-orchestrator': '@deepseek-ai/dsh-dev-orchestrator',
+  'packages/experimental/frontend-verify': '@deepseek-ai/dsh-frontend-verify',
+  'packages/experimental/tool-dev-orchestrator': '@deepseek-ai/dsh-tool-dev-orchestrator',
+  'packages/experimental/tool-forge-writes': '@deepseek-ai/dsh-tool-forge-writes',
+  'packages/experimental/tool-dev-set-model': '@deepseek-ai/dsh-tool-dev-set-model',
 } satisfies Record<`packages/experimental/${string}`, `@deepseek-ai/dsh-${string}`>
 
 /** Legacy npm namespace, allowed only in `LEGACY_PREFIXED_EXPERIMENTAL_PACKAGE_DIRECTORIES`. */

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Puente del bot de Feishu",
+    "description": "Envía los mensajes de chat de Feishu a un agente de DeepSeek Harness y devuelve el progreso y las respuestas al chat."
+  }
+}

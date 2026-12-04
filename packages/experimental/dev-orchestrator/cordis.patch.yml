@@ -1,0 +1,4 @@
+# Dependency-aware multi-project development orchestrator service.
+- insert:
+    - id: dev-orchestrator
+      name: '@deepseek-ai/dsh-dev-orchestrator'

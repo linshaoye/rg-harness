@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Forge writes tools",
+    "description": "Model-facing draft merge request create, comment, and status tools over project catalog and gitlab client."
+  }
+}

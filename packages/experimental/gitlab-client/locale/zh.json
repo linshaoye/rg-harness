@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "GitLab 客户端",
+    "description": "GitLab PAT REST 客户端与鉴权 clone/fetch 辅助服务。"
+  }
+}

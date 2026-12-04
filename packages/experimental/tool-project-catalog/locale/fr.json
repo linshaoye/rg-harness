@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Project catalog tools",
+    "description": "Model-facing tools for declared project list, resolve, search, checkout, and status."
+  }
+}

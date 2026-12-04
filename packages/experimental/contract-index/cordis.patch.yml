@@ -1,0 +1,4 @@
+# Project contract index service.
+- insert:
+    - id: contract-index
+      name: '@deepseek-ai/dsh-contract-index'

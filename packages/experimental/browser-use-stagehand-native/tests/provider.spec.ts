@@ -384,16 +384,14 @@ it.each([
   undefined,
   { modelName: 'openai/gpt-5.4-mini' },
   { modelName: 'openai/gpt-5.4-mini', apiKey: ' ' },
-  { modelName: 'deepseek/deepseek-chat', apiKey: 'fixture' },
-  { modelName: 'openai/gpt-5.4-mini', apiKey: 'fixture', baseURL: 'https://fixture' },
 ])('rejects unsupported native model configuration before browser acquisition: %j', async (model) => {
   await expect(ctx.plugin(Provider, { mode: 'launch', model } as Provider.Config)).rejects.toThrow()
   expect(fixture.browsers).toEqual([])
 })
 
-it('forwards explicit native model headers without changing the Session model', async () => {
-  const model = { ...nativeModel, headers: { 'x-fixture': 'configured' } }
-  await ctx.plugin(Provider, { mode: 'launch', model })
+it('forwards explicit native model endpoint and headers without changing the Session model', async () => {
+  const model = { ...nativeModel, modelName: 'deepseek/deepseek-chat', baseURL: 'https://uniapi.example.com/v1', headers: { 'x-fixture': 'configured' } }
+  await ctx.plugin(Provider, { mode: 'launch', model: model as Provider.Config['model'] })
   expect((await execute(first, 'extract', { instruction: 'Read the heading' })).isError).toBe(false)
   expect(fixture.models).toEqual([model])
   expect(first.options).toMatchObject({ provider: 'fixture', model: 'structured' })

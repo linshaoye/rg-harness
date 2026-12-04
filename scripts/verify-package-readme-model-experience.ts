@@ -51,6 +51,15 @@ const NO_MODEL_EXPERIENCE_SECTION: Readonly<Record<string, string>> = {
  */
 const SENTENCE_MODEL_EXPERIENCE: Readonly<Record<string, SentenceContract>> = {
   'packages/experimental/im-bundle': { kind: 'indirect', reason: 'The application bundle delegates message context and tools to the IM packages.' },
+  'packages/experimental/project-catalog': { kind: 'indirect', reason: 'The catalog service owns configuration and Git checkouts only; consumer tools own any model-facing text.' },
+  'packages/experimental/gitlab-client': { kind: 'indirect', reason: 'The service performs REST and git operations and contributes no model-facing tools or prompts.' },
+  'packages/experimental/contract-index': { kind: 'indirect', reason: 'The index service scans repository files and delegates model-facing output to consumer tools and orchestrators.' },
+  'packages/experimental/dev-orchestrator': { kind: 'indirect', reason: 'The service plans and executes host-side project stages while consumer tools own model-facing run summaries.' },
+  'packages/experimental/frontend-verify': { kind: 'indirect', reason: 'The service starts local dev servers and probes readiness while caller tools own any model-facing verification reports.' },
+  'packages/experimental/tool-project-catalog': { kind: 'indirect', reason: 'The package delegates checkout and project state ownership to the project-catalog service.' },
+  'packages/experimental/tool-dev-orchestrator': { kind: 'indirect', reason: 'The tools delegate stage planning and execution to dev-orchestrator, including optional frontend verification routing.' },
+  'packages/experimental/tool-forge-writes': { kind: 'indirect', reason: 'The tools delegate repository targeting to project-catalog and GitLab transport to gitlab-client.' },
+  'packages/experimental/tool-dev-set-model': { kind: 'indirect', reason: 'The tool delegates model validation to llm and persists project defaults through settings-owned profile storage.' },
   'packages/experimental/llm-mock': { kind: 'none', reason: 'The mock route answers every call with fixed text and sends no model request.' },
   'packages/shared-texture/shared-texture': { kind: 'none', reason: 'Shared-texture service definitions and renderer bridge types add no model input.' },
   'packages/client/config': { kind: 'none', reason: 'Browser configuration types register nothing and add no model input.' },

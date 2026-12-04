@@ -1,0 +1,80 @@
+- insert:
+    - id: feishu-bot
+      name: './src/index.ts'
+      config:
+        appId: !!js process.env.FEISHU_APP_ID
+        appSecretEnv: FEISHU_APP_SECRET
+        workspacePath: !!js process.cwd()
+    # - id: project-catalog
+    #   name: '@deepseek-ai/dsh-project-catalog'
+    #   config:
+    #     checkoutRoot: !!js process.env.RIIL_WORKSPACE_ROOT ?? 'D:/repos'
+    #     gitlabTokenEnv: GITLAB_TOKEN
+    #     projects:
+    #       - id: frontend
+    #         label: Insight frontend
+    #         layer: frontend
+    #         gitlabHost: !!js process.env.RIIL_GITLAB_HOST ?? 'gitlab.example.com'
+    #         gitlabPath: !!js process.env.RIIL_GITLAB_FRONTEND_PATH ?? 'riil-insight/riil-insight-frontend'
+    #         defaultBranch: main
+    #         localPath: !!js `${process.env.RIIL_WORKSPACE_ROOT ?? 'D:/repos'}/riil-insight-frontend`
+    #         dev:
+    #           serve: pnpm dev
+    #         contracts:
+    #           kind: openapi-client
+    #           paths: [src/api/**]
+    #         dependsOn: [appserver]
+    #       - id: appserver
+    #         label: Insight app server
+    #         layer: backend
+    #         gitlabHost: !!js process.env.RIIL_GITLAB_HOST ?? 'gitlab.example.com'
+    #         gitlabPath: !!js process.env.RIIL_GITLAB_APPSERVER_PATH ?? 'riil-insight/riil-insight-appserver'
+    #         defaultBranch: main
+    #         localPath: !!js `${process.env.RIIL_WORKSPACE_ROOT ?? 'D:/repos'}/riil-insight-appserver`
+    #         contracts:
+    #           kind: spring-rest
+    #           paths: [src/main/java/**/*Controller.java]
+    #         dependsOn: [mdc]
+    #       - id: mdc
+    #         label: Insight data layer
+    #         layer: data
+    #         gitlabHost: !!js process.env.RIIL_GITLAB_HOST ?? 'gitlab.example.com'
+    #         gitlabPath: !!js process.env.RIIL_GITLAB_MDC_PATH ?? 'riil-insight/riil-insight-mdc'
+    #         defaultBranch: main
+    #         localPath: !!js `${process.env.RIIL_WORKSPACE_ROOT ?? 'D:/repos'}/riil-insight-mdc`
+    #         contracts:
+    #           kind: dubbo-annotation
+    #           paths: [**/*Service.java]
+    # - id: gitlab-client
+    #   name: '@deepseek-ai/dsh-gitlab-client'
+    # - id: contract-index
+    #   name: '@deepseek-ai/dsh-contract-index'
+    # - id: frontend-verify
+    #   name: '@deepseek-ai/dsh-frontend-verify'
+    # - id: dev-orchestrator
+    #   name: '@deepseek-ai/dsh-dev-orchestrator'
+    # - id: tool-project-catalog
+    #   name: '@deepseek-ai/dsh-tool-project-catalog'
+    # - id: tool-dev-orchestrator
+    #   name: '@deepseek-ai/dsh-tool-dev-orchestrator'
+    # - id: tool-dev-set-model
+    #   name: '@deepseek-ai/dsh-tool-dev-set-model'
+    # - id: tool-forge-writes
+    #   name: '@deepseek-ai/dsh-tool-forge-writes'
+    # - id: worktree
+    #   name: '@deepseek-ai/dsh-experimental-worktree'
+    # - id: tool-worktree
+    #   name: '@deepseek-ai/dsh-experimental-tool-worktree'
+    # - id: browser-use
+    #   name: '@deepseek-ai/dsh-browser-use'
+    # - id: browser-use-stagehand-native
+    #   name: '@deepseek-ai/dsh-experimental-browser-use-stagehand-native'
+    #   config:
+    #     mode: launch
+    #     headless: false
+    #     model:
+    #       modelName: !!js process.env.STAGEHAND_MODEL_NAME ?? 'openai/gpt-5.4-mini'
+    #       apiKey: !!js process.env.STAGEHAND_MODEL_API_KEY
+    #       baseURL: !!js process.env.STAGEHAND_MODEL_BASE_URL
+    # - id: tool-present
+    #   name: '@deepseek-ai/dsh-tool-present'

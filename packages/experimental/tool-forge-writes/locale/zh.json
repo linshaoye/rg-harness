@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Forge 写入工具",
+    "description": "基于 project catalog 与 gitlab client 的 draft MR 创建、评论与状态查询模型工具。"
+  }
+}

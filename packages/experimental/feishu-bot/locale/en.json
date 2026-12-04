@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Feishu bot bridge",
+    "description": "Relays Feishu chat messages to a DeepSeek Harness agent and streams progress and answers back to the chat."
+  }
+}

@@ -65,6 +65,7 @@ kind: "package-group"
 | [`api-speech-to-text`](api-speech-to-text/README.zh.md) | 带认证的临时转写 Remote | `ctx.speechController` |
 | [`client-ui-voice-input`](client-ui-voice-input/README.zh.md) | 麦克风录音与版本检查后的草稿插入 | — |
 | [`client-ui-connectors`](client-ui-connectors/README.zh.md) | 默认禁用的插件页“连接器”标签页：列出、安装和打开官方连接器，并管理自定义 MCP 服务器 | — |
+| [`client-ui-admin-console`](client-ui-admin-console/README.zh.md) | 默认禁用的插件页“后台管理”标签页，用于承载运行时管理能力，当前包含 GitLab 项目管理 | — |
 | [`plugin-market-bundle`](plugin-market-bundle/README.zh.md) | 默认禁用的可选自定义插件索引：索引服务和「发现」标签页 | — |
 | [`liveshare`](liveshare/README.zh.md) | 可选 LiveShare host bundle：通过 Relay 以 `view` 或 `write` 档分享会话，派生与附件上传为独立开关 | 注入 `connection`；通过宿主 Web 资源提供查看页 |
 | [`liveshare-protocol`](liveshare-protocol/README.zh.md) | owner bundle 与 Relay 共用的线路帧与身份契约 | 库与协议，不使用 ctx key |
@@ -111,9 +112,18 @@ kind: "package-group"
 | [`forge`](forge/README.zh.md) | 代码托管提供方注册表，共享变更请求轮询 | `ctx.forge` |
 | [`forge-github`](forge-github/README.zh.md) | 通过宿主 GitHub CLI 读取 pull request 的 GitHub 提供方 | 在 `ctx.forge` 上注册提供方 |
 | [`forge-gitlab`](forge-gitlab/README.zh.md) | 通过宿主 GitLab CLI 读写合并请求的 GitLab 提供方 | 在 `ctx.forge` 上注册提供方 |
+| [`gitlab-client`](gitlab-client/README.zh.md) | GitLab PAT REST 客户端与鉴权 clone/fetch 辅助服务 | `ctx.gitlabClient` |
+| [`contract-index`](contract-index/README.zh.md) | 按项目扫描 OpenAPI、Spring REST、Dubbo 契约并支持 dsh-contracts 覆写 | `ctx.contractIndex` |
+| [`dev-orchestrator`](dev-orchestrator/README.zh.md) | 基于项目依赖的阶段化编排服务，联动 project catalog、contract index、GitLab 鉴权探测与可选前端验证 | `ctx.devOrchestrator` |
+| [`frontend-verify`](frontend-verify/README.zh.md) | 前端开发服务生命周期与 HTTP 就绪验证服务 | `ctx.frontendVerify` |
 | [`forge-session`](forge-session/README.zh.md) | 把变更请求绑定到创建、推送或跟踪它们的 Session | `ctx.forgeSession` |
 | [`client-ui-forge`](client-ui-forge/README.zh.md) | 展示 Session 的 Git 检出、worktree 与已绑定 pull request 的 GUI 面板 | `ctx.forgePanel` |
 | [`forge-bundle`](forge-bundle/README.zh.md) | 默认禁用的 pull request 与 worktree 面板组合 | — |
+| [`project-catalog`](project-catalog/README.zh.md) | 声明式 GitLab 开发项目目录：查找、解析、检出、拉取与分支切换 | `ctx.projectCatalog` |
+| [`tool-project-catalog`](tool-project-catalog/README.zh.md) | 面向模型的项目目录工具：列出、解析、搜索、检出与状态 | `ctx.tools` |
+| [`tool-dev-orchestrator`](tool-dev-orchestrator/README.zh.md) | 面向模型的 dev_plan/dev_run 工具：通过 dev-orchestrator 执行可选前端验证编排 | `ctx.tools` |
+| [`tool-forge-writes`](tool-forge-writes/README.zh.md) | 面向模型的 draft MR 创建、评论与状态查询工具（依赖 project catalog 与 gitlab client） | `ctx.tools` |
+| [`tool-dev-set-model`](tool-dev-set-model/README.zh.md) | 面向模型的 dev_set_model 工具：任务级切换与项目级持久化默认模型 | `ctx.tools` |
 
 -----
 

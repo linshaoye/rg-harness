@@ -1,0 +1,34 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/client-ui-admin-console/README.md
+/:
+  en: 2fd25ee438f0a7d4
+  zh: 466b9f9eb2c3eff1
+/deepseek-ai-dsh-client-ui-admin-console:
+  en: 6eb9963dabc7cb06
+  zh: 0d201e29b2f8390a
+/deepseek-ai-dsh-client-ui-admin-console/summary:
+  en: 5c88a6024be2059d
+  zh: 5cf7fe44e3871442
+/deepseek-ai-dsh-client-ui-admin-console/use-this-package:
+  en: 87d001d2aa9f9428
+  zh: d2652580cee70762
+/deepseek-ai-dsh-client-ui-admin-console/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-client-ui-admin-console/model-experience/tool-switches-prompt-sections-and-instruction-text:
+  en: 680c8622acc0522f
+  zh: f261b2b110ef088d
+/deepseek-ai-dsh-client-ui-admin-console/model-experience/tool-switches-prompt-sections-and-instruction-text/what-the-model-sees:
+  en: 00aa9731ccedbcd5
+  zh: cd87516928b8ccec
+/deepseek-ai-dsh-client-ui-admin-console/model-experience/tool-switches-prompt-sections-and-instruction-text/token-effect:
+  en: fcba448e27dd772c
+  zh: a72265e28c4e1d09
+/deepseek-ai-dsh-client-ui-admin-console/model-experience/tool-switches-prompt-sections-and-instruction-text/kv-cache-effect:
+  en: a65ab3852466bb9c
+  zh: a0e23c9f8c2ded78
+/deepseek-ai-dsh-client-ui-admin-console/known-limitations-and-deferred-work:
+  en: ffdfe39433cab400
+  zh: 97a6afb7012eb615

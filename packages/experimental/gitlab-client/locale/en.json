@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "GitLab client",
+    "description": "GitLab PAT REST client and authenticated clone/fetch helper service."
+  }
+}

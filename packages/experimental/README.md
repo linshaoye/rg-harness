@@ -65,6 +65,7 @@ Promotion requires a named product role, documented public behavior and limitati
 | [`api-speech-to-text`](api-speech-to-text/README.md) | Authenticated transient transcription Remote | `ctx.speechController` |
 | [`client-ui-voice-input`](client-ui-voice-input/README.md) | Microphone capture and guarded draft insertion | — |
 | [`client-ui-connectors`](client-ui-connectors/README.md) | Default-disabled Connectors tab of the Plugins page: lists, installs, and opens the official connectors and manages custom MCP servers | — |
+| [`client-ui-admin-console`](client-ui-admin-console/README.md) | Default-disabled Admin console tab of the Plugins page for runtime management surfaces, currently GitLab project management | — |
 | [`plugin-market-bundle`](plugin-market-bundle/README.md) | Default-disabled optional custom plugin indexes: the index service and the Discover tab | — |
 | [`liveshare`](liveshare/README.md) | Opt-in LiveShare host bundle: Relay-backed Session sharing at the `view` or `write` tier, with forking and attachment uploads as independent switches | injects `connection`; serves the viewer page through the Host's web resources |
 | [`liveshare-protocol`](liveshare-protocol/README.md) | Wire frames and the identity contract shared by the owner bundle and the Relay | library and protocol — no ctx key |
@@ -111,9 +112,18 @@ Promotion requires a named product role, documented public behavior and limitati
 | [`forge`](forge/README.md) | Code host provider registry with shared change request polling | `ctx.forge` |
 | [`forge-github`](forge-github/README.md) | GitHub provider that reads pull requests through the host GitHub CLI | registers a provider on `ctx.forge` |
 | [`forge-gitlab`](forge-gitlab/README.md) | GitLab provider that reads and writes merge requests through the host GitLab CLI | registers a provider on `ctx.forge` |
+| [`gitlab-client`](gitlab-client/README.md) | GitLab PAT REST client and authenticated clone/fetch helper service | `ctx.gitlabClient` |
+| [`contract-index`](contract-index/README.md) | Project contract index scanners for OpenAPI, Spring REST, Dubbo, and dsh-contracts overrides | `ctx.contractIndex` |
+| [`dev-orchestrator`](dev-orchestrator/README.md) | Dependency-aware planner and stage executor over project catalog, contract index, gitlab auth probe, and optional frontend verification | `ctx.devOrchestrator` |
+| [`frontend-verify`](frontend-verify/README.md) | Frontend dev-server lifecycle and readiness verification service | `ctx.frontendVerify` |
 | [`forge-session`](forge-session/README.md) | Binds change requests to the Sessions that created, pushed, or tracked them | `ctx.forgeSession` |
 | [`client-ui-forge`](client-ui-forge/README.md) | GUI panel for a Session's Git checkout, worktrees, and bound pull requests | `ctx.forgePanel` |
 | [`forge-bundle`](forge-bundle/README.md) | Default-disabled pull request and worktree panel composition | — |
+| [`project-catalog`](project-catalog/README.md) | Declared catalog of GitLab development projects with lookup, checkout, fetch, and branch switching | `ctx.projectCatalog` |
+| [`tool-project-catalog`](tool-project-catalog/README.md) | Model-facing tools for declared project list, resolve, search, checkout, and status | `ctx.tools` |
+| [`tool-dev-orchestrator`](tool-dev-orchestrator/README.md) | Model-facing dev_plan/dev_run tools over dev-orchestrator with optional frontend verification | `ctx.tools` |
+| [`tool-forge-writes`](tool-forge-writes/README.md) | Model-facing draft merge request create, comment, and status tools over project catalog and gitlab client | `ctx.tools` |
+| [`tool-dev-set-model`](tool-dev-set-model/README.md) | Model-facing dev_set_model tool for task-scoped selection and project-scoped persisted defaults | `ctx.tools` |
 
 -----
 

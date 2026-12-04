@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Dev model selection tool",
+    "description": "Model-facing dev_set_model tool for task-scoped selection and project-scoped persisted defaults."
+  }
+}

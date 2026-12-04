@@ -1,0 +1,72 @@
+# M0 overlay：飞书下达任务 → 多仓 GitLab 开发（现有能力组合，零新插件）
+#
+# 用法（仓库根目录）：
+#   pnpm dsh --profile web --patch ./dev-projects.overlay.yml --no-open
+#
+# 前置：
+# 1. 已执行 pnpm install && pnpm run build:artifacts
+# 2. 已安装 IM 组合包（提供 im / im-feishu 等行）：
+#      dsh plugin --profile web add @deepseek-ai/dsh-im-bundle
+# 3. 环境变量：DSH_FEISHU_APP_ID、DSH_FEISHU_APP_SECRET、STAGEHAND_MODEL_API_KEY
+#    （密钥不要写进本文件；--dump-config 会原样打印 !!js 表达式）
+# 4. 所有 <占位符> 填完后再启动；配置错误会在启动时报错（fails loud）。
+#
+# 层顺序：bundle patch → 本文件。`- id: xxx` 按行 id 整块替换 config（不深合并），
+# 所以 im / im-feishu 的替换需要携带 im-bundle 默认行里你仍需要的全部键。
+
+# ---- IM：消息接纳 + 共享会话分派（覆盖 im-bundle 的 im 行）----
+- id: im
+  config:
+    sources:
+      - id: team
+        bot: lark:cli_<飞书appId>
+        # 不限制 chats/users：谁给机器人发消息，就由共享会话处理并回到该会话。
+        # 若后续需要收敛范围，再加 chats/users 白名单。
+        writable: true
+    defaultDispatch:
+      agentPreset: standard
+      cwd: <三仓检出根目录，如 D:/repos>
+
+# ---- IM：飞书长连接（覆盖 im-bundle 的 im-feishu 行）----
+- id: im-feishu
+  config:
+    platform: feishu
+    appId: !!js process.env.DSH_FEISHU_APP_ID
+    appSecret: !!js process.env.DSH_FEISHU_APP_SECRET
+    cardStreaming: true
+    callbacks: true
+
+- insert:
+    # ---- worktree：每仓独立分支开发 ----
+    - id: worktree
+      name: '@deepseek-ai/dsh-experimental-worktree'
+    - id: tool-worktree
+      name: '@deepseek-ai/dsh-experimental-tool-worktree'
+
+    # ---- 浏览器验证：本地 Chrome（launch 模式，需已安装 Chrome）----
+    # Stagehand 的 act/extract 使用独立配置的原生模型；不配置 model 会启动失败。
+    - id: browser-use
+      name: '@deepseek-ai/dsh-browser-use'
+    - id: browser-use-stagehand-native
+      name: '@deepseek-ai/dsh-experimental-browser-use-stagehand-native'
+      config:
+        mode: launch
+        headless: false
+        model:
+          modelName: <stagehand支持的原生模型，如 openai/gpt-...>
+          apiKey: !!js process.env.STAGEHAND_MODEL_API_KEY
+
+    # ---- 交付物：present 把截图/报告声明为最终交付 ----
+    - id: tool-present
+      name: '@deepseek-ai/dsh-tool-present'
+
+    # ---- 可选：forge（MR 状态/评审）。依赖宿主已 `glab auth login` 的 GitLab CLI；
+    # 认证若只有访问令牌（PAT），跳过本段，M1 由自建 REST 客户端承担 MR 创建。----
+    # - id: forge
+    #   name: '@deepseek-ai/dsh-experimental-forge'
+    # - id: forge-gitlab
+    #   name: '@deepseek-ai/dsh-forge-gitlab'
+    #   config:
+    #     hosts: [<gitlab.example.com>]
+    # - id: forge-session
+    #   name: '@deepseek-ai/dsh-experimental-forge-session'

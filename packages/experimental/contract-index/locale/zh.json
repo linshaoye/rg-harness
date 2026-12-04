@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "契约索引",
+    "description": "按项目扫描 OpenAPI、Spring REST、Dubbo 契约并支持 dsh-contracts 覆写。"
+  }
+}

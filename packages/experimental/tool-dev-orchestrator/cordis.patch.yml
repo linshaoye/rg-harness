@@ -1,0 +1,5 @@
+# Model-facing development orchestration tools.
+- insert:
+    - id: tool-dev-orchestrator
+      name: '@deepseek-ai/dsh-tool-dev-orchestrator'
+
